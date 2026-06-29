@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jewelry &amp; Watches — GUCCI</title>
+  <meta name="description" content="Shop Gucci jewelry and watches. Discover rings, necklaces, bracelets and timepieces.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/catalogue.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+
+  <header class="site-header">
+    <nav class="nav-main">
+      <div class="nav-links"><a href="contact.html">Contact Us</a></div>
+      <div class="nav-logo"><a href="index.html">GUCCI</a></div>
+      <div class="nav-icons">
+        <button class="nav-icon-btn" data-action="open-cart" aria-label="Shopping bag">
+          <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge">0</span>
+        </button>
+        <button class="nav-icon-btn" data-action="open-search" aria-label="Search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+        </button>
+        <button class="nav-menu-btn" data-action="open-mobile-nav" aria-label="Menu">
+          <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          MENU
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="cat-breadcrumb">
+    <a href="index.html">Home</a>
+    <span>&#8250;</span>
+    <a href="jewelry.html">Jewelry &amp; Watches</a>
+  </div>
+
+  <nav class="cat-subnav">
+    <div class="cat-subnav-inner">
+      <a href="#" class="cat-subnav-link active" data-filter-cat="all">All</a>
+      <a href="#" class="cat-subnav-link" data-filter-cat="Jewelry">Jewelry</a>
+      <a href="#" class="cat-subnav-link" data-filter-cat="SLG">Small Leather Goods</a>
+      <a href="#" class="cat-subnav-link" data-filter-cat="Belts">Belts</a>
+      <a href="#" class="cat-subnav-link" data-filter-cat="Watches">Watches</a>
+    </div>
+  </nav>
+
+  <section class="cat-hero">
+    <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=1920&q=90&fit=crop" alt="Jewelry &amp; Watches" loading="eager">
+    <div class="cat-hero-overlay"></div>
+    <div class="cat-hero-content">
+      <h1>Jewelry &amp; Watches</h1>
+      <p>Discover rings, necklaces, bracelets and luxury accessories.</p>
+    </div>
+  </section>
+
+  <div class="cat-toolbar">
+    <button class="cat-toolbar-btn" id="sortToggle">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+      <span>Sort By: <strong id="sortLabel">Recommended</strong></span>
+    </button>
+    <span class="cat-item-count" id="resultCount">8 Items</span>
+    <button class="cat-toolbar-btn" id="filterToggle">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+      <span>Filters</span>
+    </button>
+  </div>
+
+  <main class="cat-main">
+    <div class="cat-grid" id="productGrid"></div>
+  </main>
+
+  <div class="bottom-sheet-overlay" id="sortOverlay"></div>
+  <div class="bottom-sheet" id="sortSheet">
+    <button class="bottom-sheet-close" id="sortClose" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <h3 class="bottom-sheet-title">Sort By</h3>
+    <div class="sort-options">
+      <label class="sort-option"><input type="radio" name="sort" value="featured" checked><span>Recommended</span></label>
+      <label class="sort-option"><input type="radio" name="sort" value="price-desc"><span>Price High to Low</span></label>
+      <label class="sort-option"><input type="radio" name="sort" value="price-asc"><span>Price Low to High</span></label>
+    </div>
+  </div>
+
+  <div class="bottom-sheet-overlay" id="filterOverlay"></div>
+  <div class="bottom-sheet" id="filterSheet">
+    <button class="bottom-sheet-close" id="filterClose" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <h3 class="bottom-sheet-title">Filters</h3>
+    <div class="filter-section">
+      <h4 class="filter-section-title">Categories</h4>
+      <div class="filter-options">
+        <label class="filter-checkbox"><input type="checkbox" name="cat" value="jewelry" checked> <span>Jewelry</span></label>
+        <label class="filter-checkbox"><input type="checkbox" name="cat" value="slg" checked> <span>Small Leather Goods</span></label>
+        <label class="filter-checkbox"><input type="checkbox" name="cat" value="belt" checked> <span>Belts</span></label>
+        <label class="filter-checkbox"><input type="checkbox" name="cat" value="watch" checked> <span>Watches</span></label>
+      </div>
+    </div>
+    <button class="filter-apply-btn" onclick="applyFilters()">Show <span id="filterResultCount">8</span> Items</button>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col"><h5>May We Help You?</h5><ul><li><a href="contact.html">Contact Us</a></li><li><a href="#">My Order</a></li><li><a href="#">FAQs</a></li></ul></div>
+        <div class="footer-col"><h5>The Company</h5><ul><li><a href="about.html">About Gucci</a></li><li><a href="#">Careers</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+        <div class="footer-col"><h5>Store Locator</h5><div class="footer-store-locator"><input type="text" placeholder="Country/Region, City" readonly onclick="window.location='stores.html'"></div><div class="footer-country"><h5>Country/Region</h5><a href="#">India</a></div></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Guccio Gucci S.p.A.</p><div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Cookies</a><a href="#">Terms</a></div></div>
+    </div>
+  </footer>
+
+  <div class="cart-overlay"></div>
+  <aside class="cart-drawer">
+    <div class="cart-header"><h3>Shopping Bag</h3><button class="cart-close" aria-label="Close">&times;</button></div>
+    <div class="cart-body"></div>
+    <div class="cart-footer">
+      <div class="cart-subtotal"><span>Subtotal</span><strong>&#8377;0</strong></div>
+      <p class="cart-note">Shipping and taxes calculated at checkout.</p>
+      <button class="btn-checkout">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <div class="search-overlay">
+    <button class="search-close" aria-label="Close search">&times;</button>
+    <div class="search-form">
+      <input class="search-input" type="search" placeholder="Search Gucci..." autocomplete="off">
+      <button class="search-submit" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></button>
+    </div>
+    <div class="search-results"></div>
+  </div>
+
+  <div class="toast" role="status">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+    <span class="toast-msg"></span>
+    <button class="toast-close" aria-label="Close notification">&times;</button>
+  </div>
+
+  <button class="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/nav.js"></script>
+  <script>
+    const allJewelry = getProductsByCategories(['accessories', 'fine_jewelry']);
+    renderProductGrid('productGrid', allJewelry);
+    document.getElementById('resultCount').textContent = allJewelry.length + ' Items';
+
+    document.querySelectorAll('.cat-subnav-link').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelectorAll('.cat-subnav-link').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        const cat = link.dataset.filterCat;
+        const cards = document.querySelectorAll('#productGrid .product-card');
+        let count = 0;
+        cards.forEach(card => {
+          const subcat = card.dataset.cat;
+          const show = cat === 'all' || subcat === cat;
+          card.style.display = show ? '' : 'none';
+          if (show) count++;
+        });
+        document.getElementById('resultCount').textContent = count + ' Items';
+      });
+    });
+
+    const sortOverlay = document.getElementById('sortOverlay');
+    const sortSheet = document.getElementById('sortSheet');
+    document.getElementById('sortToggle').addEventListener('click', () => { sortOverlay.classList.add('open'); sortSheet.classList.add('open'); });
+    function closeSort() { sortOverlay.classList.remove('open'); sortSheet.classList.remove('open'); }
+    document.getElementById('sortClose').addEventListener('click', closeSort);
+    sortOverlay.addEventListener('click', closeSort);
+    document.querySelectorAll('input[name=sort]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        document.getElementById('sortLabel').textContent = radio.closest('label').querySelector('span').textContent;
+        handleSort(radio.value);
+        closeSort();
+      });
+    });
+
+    const filterOverlay = document.getElementById('filterOverlay');
+    const filterSheet = document.getElementById('filterSheet');
+    document.getElementById('filterToggle').addEventListener('click', () => { filterOverlay.classList.add('open'); filterSheet.classList.add('open'); });
+    function closeFilter() { filterOverlay.classList.remove('open'); filterSheet.classList.remove('open'); }
+    document.getElementById('filterClose').addEventListener('click', closeFilter);
+    filterOverlay.addEventListener('click', closeFilter);
+
+    function filterProducts() {
+      const cards = document.querySelectorAll('#productGrid .product-card');
+      const checkedCats = [...document.querySelectorAll('#filterSheet input[name=cat]:checked')].map(i => i.value);
+      let visible = 0;
+      cards.forEach(card => {
+        const subcat = card.dataset.cat;
+        const catOk = checkedCats.length === 0 || checkedCats.some(c => subcat.toLowerCase().includes(c));
+        card.style.display = catOk ? '' : 'none';
+        if (catOk) visible++;
+      });
+      document.getElementById('resultCount').textContent = visible + ' Items';
+      document.getElementById('filterResultCount').textContent = visible;
+    }
+    function applyFilters() { filterProducts(); closeFilter(); }
+    document.querySelectorAll('#filterSheet .filter-checkbox input').forEach(cb => cb.addEventListener('change', filterProducts));
+    function handleSort(val) {
+      const grid = document.getElementById('productGrid');
+      const cards = [...grid.querySelectorAll('.product-card')];
+      cards.sort((a, b) => {
+        const pa = parseInt(a.dataset.price), pb = parseInt(b.dataset.price);
+        if (val === 'price-asc') return pa - pb;
+        if (val === 'price-desc') return pb - pa;
+        return 0;
+      });
+      cards.forEach(c => grid.appendChild(c));
+    }
+  </script>
+  <!-- CLIENT ADVISOR BUTTON -->
+<div id="advisor-btn">
+  <span>Click here to Start Shopping!</span>
+</div>
+
+<!-- OVERLAY -->
+<div id="advisor-box">
+
+  <!-- HEADER -->
+  <div class="sb-header">
+    Style Assistant
+    <button id="advisor-close">✕</button>
+  </div>
+
+  <!-- CHAT AREA -->
+  <div id="advisor-messages"></div>
+
+  <!-- INPUT -->
+  <div class="sb-input-area">
+    <input id="advisor-text" type="text" placeholder="Ask me for styles..." />
+    <button id="advisor-send">Send</button>
+  </div>
+
+</div>
+
+<!-- Scripts -->
+<script src="./js/client-advisor.js"></script>
+</body>
+</html>
