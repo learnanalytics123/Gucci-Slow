@@ -97,12 +97,24 @@ function openCart() {
   document.querySelector('.cart-overlay')?.classList.add('open');
   document.querySelector('.cart-drawer')?.classList.add('open');
   document.body.style.overflow = 'hidden';
+
+  const advisorBtn = document.getElementById("advisor-btn");
+
+  if (advisorBtn) {
+    advisorBtn.style.setProperty("display", "none", "important");
+  }
 }
 
 function closeCart() {
   document.querySelector('.cart-overlay')?.classList.remove('open');
   document.querySelector('.cart-drawer')?.classList.remove('open');
   document.body.style.overflow = '';
+
+  const advisorBtn = document.getElementById("advisor-btn");
+
+  if (advisorBtn) {
+    advisorBtn.style.setProperty("display", "block", "important");
+  }
 }
 
 // ── Product Rendering Engine ─────────────────────────

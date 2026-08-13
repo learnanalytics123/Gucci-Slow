@@ -552,17 +552,22 @@ const selectedSizes = {};
 function selectSize(btn, productId) {
   const parent = btn.parentElement;
 
-  // remove active from all
   parent.querySelectorAll(".sb-size-btn").forEach(b =>
     b.classList.remove("active")
   );
 
-  // activate selected
   btn.classList.add("active");
 
-  // store selection
+  // Store selected size
   selectedSizes[productId] = btn.innerText;
-} 
+
+  // Enable Add to Bag
+  const addBtn = document.getElementById(`add-btn-${productId}`);
+
+  if (addBtn) {
+    addBtn.disabled = false;
+  }
+}
 // ================= CART INTEGRATION =================
 function addToBagFromBot(productId) {
   const product = Object.values(PRODUCTS)
@@ -571,24 +576,63 @@ function addToBagFromBot(productId) {
 
   if (!product) return;
 
+  const selectedSize = selectedSizes[productId];
+
+  const sub = product.subcategory?.toLowerCase() || "";
+
+  const isShoe =
+    product.category.includes("shoes") ||
+    ["shoe","sneaker","boot","loafer","sandal","flat","pump","driver"]
+      .some(k => sub.includes(k));
+
+  const isBag = sub.includes("bag");
+
+  const isAccessory =
+    sub.includes("access") ||
+    sub.includes("belt") ||
+    sub.includes("leather") ||
+    sub.includes("sunglass") ||
+    sub.includes("eyewear") ||
+    sub.includes("wallet") ||
+    sub.includes("card") ||
+    sub.includes("case") ||
+    sub.includes("pouch");
+
+  const isJewellery =
+    sub.includes("jewel") ||
+    sub.includes("jewellery") ||
+    sub.includes("jewelry");
+
+  const isClothing =
+    !isBag &&
+    !isAccessory &&
+    !isJewellery &&
+    !isShoe;
+
+  // Size is compulsory ONLY for shoes and clothing
+  if ((isShoe || isClothing) && !selectedSize) {
+    addMsg("Please select a size first.");
+    return;
+  }
+
   const cartProduct = {
     id: product.id,
     name: product.name,
     price: product.price,
     image: product.image,
-    size: selectedSizes[productId] || null,
+    size: selectedSize || "One Size",
     color: product.name.split(" ")[0]
   };
 
-  addToCart(cartProduct); // ✅ correct function
+  addToCart(cartProduct);
 
   addMsg(`${product.name} has been added to your bag.`);
 
   if (!feedbackShown) {
-  setTimeout(() => {
-    showFeedback();
-    feedbackShown = true; // 🔥 mark as shown
-  }, 400);
+    setTimeout(() => {
+      showFeedback();
+      feedbackShown = true;
+    }, 400);
   }
 }
 // ================= INITIAL PRODUCTS =================
@@ -696,53 +740,62 @@ function renderProductRow(products) {
 
     let sizeHTML = "";
 
-    if (isShoe) {
-      const sizes = Array.from({ length: 11 }, (_, i) => i + 2);
+if (isShoe) {
+  const sizes = Array.from({ length: 11 }, (_, i) => i + 2);
 
-      sizeHTML = `
-        <div class="sb-size-options">
-          ${sizes.map(size => `
-            <button class="sb-size-btn" onclick="selectSize(this, '${product.id}')">${size}</button>
-          `).join("")}
-        </div>
-      `;
-    }
+  sizeHTML = `
+    <div class="sb-size-options">
+      ${sizes.map(size => `
+        <button 
+          class="sb-size-btn" 
+          onclick="selectSize(this, '${product.id}')">
+          ${size}
+        </button>
+      `).join("")}
+    </div>
+  `;
+}
 
-    const isClothing =
+const isClothing =
   !isBag &&
   !isAccessory &&
   !isJewellery &&
   !isShoe;
 
-if (isShoe) {
-  // shoe sizes
+if (isClothing) {
+  const sizes = ["XXS","XS","S","M","L","XL","XXL"];
+
+  sizeHTML = `
+    <div class="sb-size-options">
+      ${sizes.map(size => `
+        <button 
+          class="sb-size-btn" 
+          onclick="selectSize(this, '${product.id}')">
+          ${size}
+        </button>
+      `).join("")}
+    </div>
+  `;
 }
-else if (isClothing) {
-  // clothing sizes
-      const sizes = ["XXS","XS","S","M","L","XL","XXL"];
 
-      sizeHTML = `
-        <div class="sb-size-options">
-          ${sizes.map(size => `
-            <button class="sb-size-btn" onclick="selectSize(this, '${product.id}')">${size}</button>
-          `).join("")}
-        </div>
-      `;
-    }
+const buttonText = "Add to Bag";
+const requiresSize = isShoe || isClothing;
 
-    const buttonText = "Add to Bag";
+card.innerHTML = `
+  <img src="${product.image}">
+  <div class="sb-product-name">${product.name}</div>
+  <div class="sb-product-price">₹${product.price}</div>
 
-    card.innerHTML = `
-      <img src="${product.image}">
-      <div class="sb-product-name">${product.name}</div>
-      <div class="sb-product-price">₹${product.price}</div>
+  ${sizeHTML}
 
-      ${sizeHTML}
-
-      <button class="sb-add-btn" onclick="addToBagFromBot('${product.id}')">
-        ${buttonText}
-      </button>
-    `;
+  <button 
+    class="sb-add-btn" 
+    id="add-btn-${product.id}"
+    ${requiresSize ? "disabled" : ""}
+    onclick="addToBagFromBot('${product.id}')">
+    ${buttonText}
+  </button>
+`;
 
     row.appendChild(card);
   });
